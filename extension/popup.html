@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 380px;
+      height: 600px;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    
+    .header p {
+      margin: 5px 0 0 0;
+      opacity: 0.8;
+      font-size: 14px;
+    }
+    
+    .content {
+      padding: 20px;
+      height: calc(100% - 100px);
+      overflow-y: auto;
+    }
+    
+    .section {
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .section h3 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .button {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      width: 100%;
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    .button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+    
+    .button:active {
+      transform: translateY(0);
+    }
+    
+    .button.primary {
+      background: #4CAF50;
+    }
+    
+    .button.primary:hover {
+      background: #45a049;
+    }
+    
+    .input-group {
+      margin-bottom: 15px;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .input-group select,
+    .input-group input {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    .input-group select option {
+      background: #333;
+      color: white;
+    }
+    
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .status {
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    
+    .status.success {
+      background: rgba(76, 175, 80, 0.3);
+      border: 1px solid rgba(76, 175, 80, 0.5);
+    }
+    
+    .status.error {
+      background: rgba(244, 67, 54, 0.3);
+      border: 1px solid rgba(244, 67, 54, 0.5);
+    }
+    
+    .status.warning {
+      background: rgba(255, 193, 7, 0.3);
+      border: 1px solid rgba(255, 193, 7, 0.5);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .hint-response {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 2px solid white;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🧠 Code Mentor</h1>
+    <p>Your AI coding assistant</p>
+  </div>
+  
+  <div class="content">
+    <div id="status" class="status hidden"></div>
+    
+    <!-- Settings Section -->
+    <div class="section">
+      <h3>⚙️ Settings</h3>
+      <div class="input-group">
+        <label for="language">Preferred Language:</label>
+        <select id="language">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+          <option value="csharp">C#</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+        </select>
+      </div>
+      
+      <div class="input-group">
+        <label for="tone">Mentoring Tone:</label>
+        <select id="tone">
+          <option value="encouraging">Encouraging</option>
+          <option value="professional">Professional</option>
+          <option value="casual">Casual</option>
+          <option value="detailed">Detailed</option>
+        </select>
+      </div>
+      
+      <div class="input-group">
+        <label for="spoilerLevel">Spoiler Level:</label>
+        <select id="spoilerLevel">
+          <option value="minimal">Minimal (Just hints)</option>
+          <option value="moderate">Moderate (Some details)</option>
+          <option value="detailed">Detailed (More specific)</option>
+        </select>
+      </div>
+      
+      <div class="input-group">
+        <label for="weakTopics">Weak Topics (comma-separated):</label>
+        <input type="text" id="weakTopics" placeholder="e.g., dynamic programming, graphs">
+      </div>
+      
+      <button id="saveSettings" class="button primary">Save Settings</button>
+    </div>
+    
+    <!-- Hint Section -->
+    <div class="section">
+      <h3>💡 Get Hints</h3>
+      <button id="conceptHint" class="button">Concept Hint</button>
+      <button id="patternHint" class="button">Pattern Hint</button>
+      <button id="approachHint" class="button">Approach Hint</button>
+      <button id="pseudoHint" class="button">Pseudo Code</button>
+      <button id="sketchHint" class="button">Code Sketch</button>
+      
+      <div id="hintResponse" class="hint-response hidden"></div>
+      
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Getting hint...</p>
+      </div>
+    </div>
+    
+    <!-- Problem Analysis -->
+    <div class="section">
+      <h3>📊 Problem Analysis</h3>
+      <button id="analyzeProblem" class="button">Analyze Current Problem</button>
+      <button id="explainCode" class="button">Explain My Code</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

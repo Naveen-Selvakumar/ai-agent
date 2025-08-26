@@ -1,0 +1,31 @@
+{
+  "name": "code-mentor-extension",
+  "version": "1.0.0",
+  "description": "AI-powered coding assistant Chrome extension with Python backend",
+  "main": "backend/main.py",
+  "scripts": {
+    "start": "cd backend && python main.py",
+    "test": "cd backend && python test_api.py",
+    "install": "cd backend && pip install -r requirements.txt",
+    "dev": "cd backend && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
+  },
+  "keywords": [
+    "chrome-extension",
+    "leetcode",
+    "ai",
+    "coding-assistant",
+    "python",
+    "fastapi",
+    "openai"
+  ],
+  "author": "Code Mentor Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/code-mentor-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/code-mentor-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/code-mentor-extension#readme"
+}
